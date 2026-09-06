@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+
+# Locally downloaded or personal account data
+Data/Data_WhateverJY_chess_games.json
+results/profiles/player_profile_WhateverJY_*.json
+
+# Generated analysis artifacts
+results/heatmaps/
