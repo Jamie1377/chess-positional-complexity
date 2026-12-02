@@ -84,7 +84,7 @@ def get_chess_games(username, start_date=None, end_date=None):
     """
     # 1. Provide a clear User-Agent string to satisfy Chess.com rules
     headers = {
-        "User-Agent": f"ChessDataFetcherApp/1.0 (contact: youremail@example.com)"
+        "User-Agent": "chess-positional-complexity/1.0 (research script)"
     }
 
     # 2. Get the list of all available monthly archive URLs for the player
@@ -129,18 +129,9 @@ def get_chess_games(username, start_date=None, end_date=None):
 
     return all_games
 
-USERNAME = "WhateverJY"  # Replace with any Chess.com username
-# USERNAME = "AnishGiri"  # Replace with any Chess.com username
-# USERNAME = "MagnusCarlsen"  # Replace with any Chess.com username
-# USERNAME = "Oleksandr_Bortnyk"  # Replace with any Chess.com username
-# USERNAME = "hexo29"  # Replace with any Chess.com username
-# USERNAME = "xQcow1"  # Replace with any Chess.com username
-# USERNAME = "levonaronian"  # Replace with any Chess.com username
-# USERNAME = "KNVB"  # Replace with any Chess.com username
-# USERNAME = "hansen"  # Replace with any Chess.com username
+USERNAME = "levonaronian"  # Replace with any public Chess.com username
 START_DATE = "2026-09-06"  # Optional: Set to None if not filtering by date
 END_DATE = "2026-12-31"    # Optional: Set to None if not filtering by date
-TIME_CONTROL = 'bullet'         # Optional: filter games by time control during analysis
 
 
 def parse_arguments():

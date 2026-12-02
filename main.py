@@ -20,6 +20,9 @@ PIECE_VALUES = {
 }
 
 
+CP_CLIP = 1000.0
+
+
 def piece_value(piece):
     if piece is None:
         return 0.0
@@ -106,10 +109,11 @@ def score_to_cp(score, pov_color=None):
         if pov_color is None:
             raise ValueError("pov_color is required for PovScore conversion")
         score = score.white() if pov_color == chess.WHITE else score.black()
+    # Clip to +/-1000cp (mates included): beyond that the game is decided, and
+    # unclipped mate scores (formerly +/-100000) dominated every average.
     if score.is_mate():
-        mate = score.mate()
-        return 100000.0 if mate > 0 else -100000.0
-    return float(score.score())
+        return CP_CLIP if score.mate() > 0 else -CP_CLIP
+    return float(max(-CP_CLIP, min(CP_CLIP, score.score())))
 
 
 def analyze_top_moves(board, engine_path, depth=5, multipv=5, engine_start_timeout=30):
