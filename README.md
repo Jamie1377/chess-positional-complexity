@@ -1,17 +1,65 @@
 # Chess Positional Complexity
 
-A research-oriented Python toolkit for looking at chess games through positional tension and practical decision difficulty.
+**When a chess position has exactly one good move, does the player find it?**
 
-Rather than focusing on openings, move accuracy, or a single engine-best-move label, this project asks questions such as:
+Most positions forgive you: several moves keep the balance. Some don't. This project measures those *only-move* positions in real Chess.com games, separates the trivially forced ones (a recapture, the single legal reply to check) from the ones a player actually has to see, and asks how often players find the move and how long they spend on it, using the `%clk` timestamps Chess.com records for every move.
 
-- Where are the unexecuted trades and contested pieces in a position?
-- How widely do strong candidate moves disagree at a shallow search depth?
-- How sensitive is the apparent best move to deeper engine analysis?
-- Do these signals differ between a player's rapid, blitz, and bullet games, or change over time?
+![Only-move find rate by time control](results/only_move/only_move_find_rate.png)
 
-The metrics are exploratory heuristics. They are intended to generate chess questions and visualizations, not establish an objective measure of position quality or player strength.
+## Findings
 
-## Metrics
+Six samples of up to 400 games, analysed with Stockfish 16 at depth 12. "Player A" is an anonymised club player whose account climbed from a rating of about 100 to 1100-1300 over the sample period; the reference players are grandmasters at the same time controls.
+
+| Sample | Median rating | Positions | Ordinary: top move played | Forcing only move found | Quiet only move found |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Player A, bullet 1+0 | 960 | 13,132 | 28% | 55% (n=187) | 47% (n=88) |
+| GM Bortnyk, bullet 1+0 | 3283 | 16,579 | 41% | 87% (n=260) | 80% (n=205) |
+| Player A, blitz | 457 | 13,145 | 31% | 61% (n=227) | 53% (n=121) |
+| GM Carlsen, blitz | 3335 | 16,506 | 50% | 94% (n=209) | 94% (n=234) |
+| Player A, rapid 10+0 | 457 | 12,988 | 32% | 69% (n=255) | 55% (n=108) |
+| GM Aronian, rapid 10+0 | 2789 | 1,220 | 51% | 92% (n=26) | 88% (n=16) |
+
+1. **Only-move positions are about equally common at every level** - 6.0-6.4% of the moves in every sample. The difference is not in how often a player is tested, but in how often they pass.
+2. **Filtering trivial only moves matters.** Recaptures are "only moves" too, and everybody finds them (85-99%). Counting them would make every player look far more accurate in critical positions than they are.
+3. **Quiet only moves are the hardest.** For Player A, a quiet only move (no capture, check or promotion) is found 8-14 points less often than a forcing one, in every time control.
+4. **Grandmasters get *faster* in only-move positions; the club player gets *slower*.** The GMs spend 0.4-1.0x their usual think time on these moves; Player A spends about 1.0-1.3x, and 1.2x on quiet only moves in every time control. Strong players appear to recognise the critical moment rather than calculate it - while the weaker player senses something is going on, spends more time, and still misses about half of the quiet ones.
+5. **More clock helps, but less than expected.** Player A finds 52% of non-trivial (forcing + quiet) only moves in bullet versus 65% in rapid, despite ten times as much time. Knowing *what* to look for seems to matter more than having time to look.
+
+![Think time on only moves relative to ordinary positions](results/only_move/only_move_think_time.png)
+
+### How an only move is defined
+
+For each position where the studied player is to move (after the first ten plies), Stockfish evaluates the two best moves. Scores are converted to an **expected score** (0-100, using the Lichess win-probability curve) rather than compared in centipawns, so a 300cp gap is decisive near equality but irrelevant when one side is already winning by a queen. A position is an only-move position when the best move is at least **20 expected-score points** better than the second-best. Each one is then labelled:
+
+| Category | Rule | Why it is separated |
+| --- | --- | --- |
+| forced | two or fewer legal moves | nothing to find |
+| recapture | the best move takes back on the square just captured on | automatic for any player |
+| forcing | the best move is a capture, check or promotion | the moves players look at first |
+| quiet | everything else | the genuinely hard-to-see case |
+
+"Found" means the player played Stockfish's best move. Think time is the clock difference between the player's consecutive moves plus any increment.
+
+### Caveats
+
+- The samples are not matched for opponent strength or opening choice, and Player A's games span a period of rapid improvement.
+- Aronian's rapid sample is small (26 games); treat that row as indicative only.
+- Depth 12 is a modest engine budget. Some "only moves" may be refuted at higher depth, and Stockfish's best move is not always the only good human choice.
+- Carlsen's blitz sample mixes 3+0, 3+1 and 5+0 games.
+
+### Reproduce
+
+```bash
+python data.py --username MagnusCarlsen --start-date 2026-01-01 --end-date 2026-12-31
+python only_move.py --username MagnusCarlsen --time-class blitz --games 400 --output results/only_move/gm_carlsen_blitz.json
+python plot_only_move.py
+```
+
+`--alias "Player A"` writes a pseudonym instead of the username to the output, so a result can be published without naming the account. Only aggregate statistics are written; no game URLs, opponent names or positions.
+
+## Other signals in this toolkit
+
+`main.py` predates the only-move study and computes three exploratory, per-position signals. They are useful for finding interesting positions to inspect, but they do not separate forced moves from difficult ones.
 
 ### Positional tension
 
@@ -31,7 +79,7 @@ The `high_risk_chaos` field is the population standard deviation of centipawn ev
 
 The `horizon_divergence` field is the absolute difference between the shallow evaluation of the best candidate move and the deeper evaluation after that move. Larger values may indicate positions where a shallow assessment is less stable.
 
-Mate scores are mapped to large centipawn-like values. Consequently, compare medians as well as means: a small number of tactical or mating positions can dominate averages.
+Engine scores are clipped to +/-1000cp, with mates mapped to the clip value. Profiles in `results/profiles/` were generated before this clip, when mates counted as +/-100000cp, so compare their medians rather than their means.
 
 ## Setup
 
@@ -48,9 +96,9 @@ The program searches for Stockfish at `./stockfish`, `/usr/local/bin/stockfish`,
 
 ## Included Public Data
 
-This repository includes a curated, reproducible sample of public Chess.com game archives and generated profiles in `results/profiles/` for selected public chess figures: `AnishGiri`, `MagnusCarlsen`, `Oleksandr_Bortnyk`, `levonaronian`, `hansen`, `hexo29`, and `xQcow1`.
+This repository includes a curated, reproducible sample of public Chess.com game archives and generated profiles in `results/profiles/` for selected public chess figures: `AnishGiri`, `MagnusCarlsen`, `Oleksandr_Bortnyk`, `levonaronian`, `KNVB`, `hexo29`, and `xQcow1`.
 
-The checked-in data is intended to make the analysis inspectable and to support small comparison experiments. The repository deliberately excludes `WhateverJY` data and profiles. Do not add private, personal, or unnecessary third-party game archives without permission.
+The checked-in data is intended to make the analysis inspectable and to support small comparison experiments. Do not add private, personal, or unnecessary third-party game archives without permission.
 
 ## Fetch Games
 
@@ -62,7 +110,7 @@ python data.py --username levonaronian --start-date 2026-01-01 --end-date 2026-1
 
 This appends games to `Data/Data_<username>_chess_games.json` in NDJSON format. Chess.com user game archives are public API data; respect Chess.com's API terms and only commit a deliberate, public, well-documented dataset.
 
-## Analyze a Small Sample
+## Analyze a Small Sample with `main.py`
 
 Start with a small sample because every position launches engine work at both shallow and deep search depths:
 

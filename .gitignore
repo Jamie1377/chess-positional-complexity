@@ -3,9 +3,8 @@
 __pycache__/
 *.py[cod]
 
-# Locally downloaded or personal account data
-Data/Data_WhateverJY_chess_games.json
-results/profiles/player_profile_WhateverJY_*.json
+# Locally downloaded or personal account data: keep private archives under Data/private/
+Data/private/
 
 # Generated analysis artifacts
 results/heatmaps/

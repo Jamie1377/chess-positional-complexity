@@ -71,6 +71,7 @@ def main():
             pos = [x - 0.4 + width * (i + 0.5) for x in xs]
             ax.bar(pos, values, width, color=COLORS[row["kind"]], label=label(row))
         ax.axhline(1, color="#888", lw=0.8, ls="--")
+        ax.set_ylim(0, 1.7)
         ax.set_xticks(list(xs))
         ax.set_xticklabels([name for _, name in CATS], fontsize=8)
         ax.set_title(tc.capitalize())
