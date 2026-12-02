@@ -1,0 +1,75 @@
+{
+  "player": "Oleksandr_Bortnyk",
+  "time_class": "bullet",
+  "time_control": "60",
+  "games": 400,
+  "median_rating": 3282.5,
+  "settings": {
+    "depth": 12,
+    "gap_threshold": 20.0,
+    "skip_plies": 10,
+    "seed": 7
+  },
+  "summary": {
+    "positions": 16579,
+    "only_move_share_pct": 6.0,
+    "normal": {
+      "n": 15590,
+      "top_move_rate_pct": 40.9,
+      "median_seconds": 0.7,
+      "mean_loss": 2.28
+    },
+    "categories": {
+      "forced": {
+        "n": 110,
+        "found_rate_pct": 99.1,
+        "median_seconds": 0.4,
+        "time_ratio_vs_normal": 0.57,
+        "median_loss_when_missed": 33.61,
+        "median_seconds_found": 0.4,
+        "median_seconds_missed": 0.4
+      },
+      "recapture": {
+        "n": 414,
+        "found_rate_pct": 97.1,
+        "median_seconds": 0.1,
+        "time_ratio_vs_normal": 0.14,
+        "median_loss_when_missed": 34.88,
+        "median_seconds_found": 0.1,
+        "median_seconds_missed": 0.1
+      },
+      "forcing": {
+        "n": 260,
+        "found_rate_pct": 86.9,
+        "median_seconds": 0.55,
+        "time_ratio_vs_normal": 0.79,
+        "median_loss_when_missed": 27.91,
+        "median_seconds_found": 0.5,
+        "median_seconds_missed": 1.1
+      },
+      "quiet": {
+        "n": 205,
+        "found_rate_pct": 79.5,
+        "median_seconds": 0.7,
+        "time_ratio_vs_normal": 1.0,
+        "median_loss_when_missed": 30.04,
+        "median_seconds_found": 0.7,
+        "median_seconds_missed": 0.6
+      }
+    },
+    "nontrivial_by_clock": {
+      "<20% clock": {
+        "n": 89,
+        "found_rate_pct": 78.7
+      },
+      "20-50% clock": {
+        "n": 174,
+        "found_rate_pct": 80.5
+      },
+      ">50% clock": {
+        "n": 202,
+        "found_rate_pct": 88.6
+      }
+    }
+  }
+}
