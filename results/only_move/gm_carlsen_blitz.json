@@ -1,0 +1,75 @@
+{
+  "player": "MagnusCarlsen",
+  "time_class": "blitz",
+  "time_control": null,
+  "games": 400,
+  "median_rating": 3335.0,
+  "settings": {
+    "depth": 12,
+    "gap_threshold": 20.0,
+    "skip_plies": 10,
+    "seed": 7
+  },
+  "summary": {
+    "positions": 16506,
+    "only_move_share_pct": 6.4,
+    "normal": {
+      "n": 15448,
+      "top_move_rate_pct": 50.1,
+      "median_seconds": 1.8,
+      "mean_loss": 1.5
+    },
+    "categories": {
+      "forced": {
+        "n": 127,
+        "found_rate_pct": 100.0,
+        "median_seconds": 0.8,
+        "time_ratio_vs_normal": 0.44,
+        "median_loss_when_missed": null,
+        "median_seconds_found": 0.8,
+        "median_seconds_missed": null
+      },
+      "recapture": {
+        "n": 488,
+        "found_rate_pct": 98.6,
+        "median_seconds": 0.1,
+        "time_ratio_vs_normal": 0.06,
+        "median_loss_when_missed": 38.84,
+        "median_seconds_found": 0.1,
+        "median_seconds_missed": 0.7
+      },
+      "forcing": {
+        "n": 209,
+        "found_rate_pct": 93.8,
+        "median_seconds": 1.2,
+        "time_ratio_vs_normal": 0.67,
+        "median_loss_when_missed": 39.26,
+        "median_seconds_found": 1.2,
+        "median_seconds_missed": 1.1
+      },
+      "quiet": {
+        "n": 234,
+        "found_rate_pct": 93.6,
+        "median_seconds": 1.0,
+        "time_ratio_vs_normal": 0.56,
+        "median_loss_when_missed": 27.51,
+        "median_seconds_found": 1.0,
+        "median_seconds_missed": 1.1
+      }
+    },
+    "nontrivial_by_clock": {
+      "<20% clock": {
+        "n": 173,
+        "found_rate_pct": 91.3
+      },
+      "20-50% clock": {
+        "n": 127,
+        "found_rate_pct": 93.7
+      },
+      ">50% clock": {
+        "n": 143,
+        "found_rate_pct": 96.5
+      }
+    }
+  }
+}
