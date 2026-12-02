@@ -1,0 +1,75 @@
+{
+  "player": "levonaronian",
+  "time_class": "rapid",
+  "time_control": "600",
+  "games": 26,
+  "median_rating": 2789.0,
+  "settings": {
+    "depth": 12,
+    "gap_threshold": 20.0,
+    "skip_plies": 10,
+    "seed": 7
+  },
+  "summary": {
+    "positions": 1220,
+    "only_move_share_pct": 6.7,
+    "normal": {
+      "n": 1138,
+      "top_move_rate_pct": 51.0,
+      "median_seconds": 3.65,
+      "mean_loss": 1.55
+    },
+    "categories": {
+      "forced": {
+        "n": 8,
+        "found_rate_pct": 100.0,
+        "median_seconds": 1.25,
+        "time_ratio_vs_normal": 0.34,
+        "median_loss_when_missed": null,
+        "median_seconds_found": 1.25,
+        "median_seconds_missed": null
+      },
+      "recapture": {
+        "n": 32,
+        "found_rate_pct": 100.0,
+        "median_seconds": 0.95,
+        "time_ratio_vs_normal": 0.26,
+        "median_loss_when_missed": null,
+        "median_seconds_found": 0.95,
+        "median_seconds_missed": null
+      },
+      "forcing": {
+        "n": 26,
+        "found_rate_pct": 92.3,
+        "median_seconds": 1.6,
+        "time_ratio_vs_normal": 0.44,
+        "median_loss_when_missed": 46.04,
+        "median_seconds_found": 1.6,
+        "median_seconds_missed": 2.35
+      },
+      "quiet": {
+        "n": 16,
+        "found_rate_pct": 87.5,
+        "median_seconds": 2.0,
+        "time_ratio_vs_normal": 0.55,
+        "median_loss_when_missed": 26.79,
+        "median_seconds_found": 1.6,
+        "median_seconds_missed": 18.45
+      }
+    },
+    "nontrivial_by_clock": {
+      "<20% clock": {
+        "n": 14,
+        "found_rate_pct": 78.6
+      },
+      "20-50% clock": {
+        "n": 16,
+        "found_rate_pct": 93.8
+      },
+      ">50% clock": {
+        "n": 12,
+        "found_rate_pct": 100.0
+      }
+    }
+  }
+}
